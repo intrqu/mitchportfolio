@@ -14,47 +14,79 @@
   <link rel="stylesheet" href="production-home.css">
   <style>
     .footer-newsletter {
-      padding-block: 2rem;
-      border-bottom: 1px solid rgba(238, 225, 211, 0.2);
+      border-bottom: 1px solid #51453a;
     }
-    .footer-newsletter .ml-form-embedWrapper {
-      background: transparent !important;
-      color-scheme: dark;
+    .footer-newsletter summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      padding-block: 1.65rem;
+      cursor: pointer;
+      list-style: none;
     }
-    .footer-newsletter .ml-form-embedBody,
-    .footer-newsletter .ml-form-successBody {
-      padding: 0 !important;
+    .footer-newsletter summary::-webkit-details-marker { display: none; }
+    .footer-newsletter summary:focus-visible { outline: 2px solid #b7c4ad; outline-offset: 4px; }
+    .footer-newsletter__title {
+      display: block;
+      color: #f0e7dc;
+      font: 1.6rem/1.15 Georgia, serif;
     }
-    .footer-newsletter .ml-form-embedContent h4,
-    .footer-newsletter .ml-form-successContent h4 {
-      color: #f0e7dc !important;
-      font: inherit !important;
-      font-size: 1.4rem !important;
+    .footer-newsletter__description {
+      display: block;
+      margin-top: .35rem;
+      color: #c9bcb0;
+      font-size: .9rem;
     }
-    .footer-newsletter .ml-form-embedContent p,
-    .footer-newsletter .ml-form-successContent p {
-      color: #c9bcb0 !important;
+    .footer-newsletter__action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      min-height: 44px;
+      padding: .5rem 1rem;
+      border: 1px solid #a9b59e;
+      color: #e0e9da;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-    .footer-newsletter .ml-field-email input {
-      background: #1c1816 !important;
+    .footer-newsletter summary:hover .footer-newsletter__action { background: #293128; }
+    .footer-newsletter[open] .footer-newsletter__icon { transform: rotate(45deg); }
+    .footer-newsletter__panel {
+      max-width: 29rem;
+      margin: 0 0 1.5rem auto;
+      padding: clamp(.75rem, 3vw, 1.25rem);
+      border: 1px solid #51453a;
+      background: #1b1714;
+    }
+    #newsletter .ml-form-embedContainer .ml-form-embedWrapper { background: transparent !important; }
+    #newsletter .ml-form-embedContainer .ml-form-embedBody,
+    #newsletter .ml-form-embedContainer .ml-form-successBody { padding: 0 !important; }
+    #newsletter .ml-form-embedContainer .ml-form-embedContent { display: none; }
+    #newsletter .ml-form-embedContainer .ml-form-successContent h4 { color: #f0e7dc !important; }
+    #newsletter .ml-form-embedContainer .ml-form-successContent p { color: #c9bcb0 !important; }
+    #newsletter .ml-form-embedContainer .ml-form-fieldRow input[type="email"] {
+      background: #100e0d !important;
       border-color: #8f7c70 !important;
       color: #f0e7dc !important;
     }
-    .footer-newsletter .ml-field-email input::placeholder {
-      color: #c9bcb0 !important;
-    }
-    .footer-newsletter .ml-form-embedSubmit button.primary {
-      background: #e6d4c4 !important;
+    #newsletter .ml-form-embedContainer input[type="email"]::placeholder { color: #c9bcb0 !important; }
+    #newsletter .ml-form-embedContainer .ml-form-embedSubmit button.primary {
+      background: #bcc8b3 !important;
       color: #171311 !important;
     }
-    .footer-newsletter .ml-form-recaptcha {
-      overflow-x: auto;
+    #newsletter .ml-form-recaptcha { overflow: visible; }
+    @media (max-width: 380px) {
+      #newsletter .ml-form-recaptcha { zoom: .82; }
     }
     .footer-newsletter__link {
-      margin: 0.75rem 0 0;
-      text-align: center;
-      font-size: 0.8rem;
+      margin: .75rem 0 0;
+      font-size: .8rem;
     }
+    .footer-newsletter__link a { text-decoration: underline; text-underline-offset: .2em; }
   </style>
   <script src="site.js" defer></script>
   <script>
@@ -217,12 +249,21 @@
     </section>
   </main>
   <footer>
-    <section class="wrap footer-newsletter" id="newsletter" aria-label="Mitch Harsch Tattoo newsletter">
-      <div class="ml-embedded" data-form="2Qi4fZ"></div>
-      <p class="muted footer-newsletter__link">
-        <a href="https://preview.mailerlite.io/forms/2841411/205762869503985123/share">Open signup in a separate page</a>
-      </p>
-    </section>
+    <details class="wrap footer-newsletter" id="newsletter">
+      <summary aria-label="Join Mitch Harsch Tattoo’s newsletter">
+        <span>
+          <span class="footer-newsletter__title">Studio newsletter</span>
+          <span class="footer-newsletter__description">New flash, booking openings, and occasional offers. Unsubscribe anytime.</span>
+        </span>
+        <span class="footer-newsletter__action">Join the list <span class="footer-newsletter__icon" aria-hidden="true">+</span></span>
+      </summary>
+      <div class="footer-newsletter__panel">
+        <div class="ml-embedded" data-form="2Qi4fZ"></div>
+        <p class="muted footer-newsletter__link">
+          <a href="https://preview.mailerlite.io/forms/2841411/205762869503985123/share">Open signup on a separate page</a>
+        </p>
+      </div>
+    </details>
     <div class="wrap footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span> MITCH HARSCH
         <small>TATTOO</small></a><a href="https://www.instagram.com/mitchharsch/" target="_blank"
         rel="noopener noreferrer">Instagram ↗</a><a href="#top">Back to top ↑</a></div>
