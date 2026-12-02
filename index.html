@@ -12,6 +12,50 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="production-home.css">
+  <style>
+    .footer-newsletter {
+      padding-block: 2rem;
+      border-bottom: 1px solid rgba(238, 225, 211, 0.2);
+    }
+    .footer-newsletter .ml-form-embedWrapper {
+      background: transparent !important;
+      color-scheme: dark;
+    }
+    .footer-newsletter .ml-form-embedBody,
+    .footer-newsletter .ml-form-successBody {
+      padding: 0 !important;
+    }
+    .footer-newsletter .ml-form-embedContent h4,
+    .footer-newsletter .ml-form-successContent h4 {
+      color: #f0e7dc !important;
+      font: inherit !important;
+      font-size: 1.4rem !important;
+    }
+    .footer-newsletter .ml-form-embedContent p,
+    .footer-newsletter .ml-form-successContent p {
+      color: #c9bcb0 !important;
+    }
+    .footer-newsletter .ml-field-email input {
+      background: #1c1816 !important;
+      border-color: #8f7c70 !important;
+      color: #f0e7dc !important;
+    }
+    .footer-newsletter .ml-field-email input::placeholder {
+      color: #c9bcb0 !important;
+    }
+    .footer-newsletter .ml-form-embedSubmit button.primary {
+      background: #e6d4c4 !important;
+      color: #171311 !important;
+    }
+    .footer-newsletter .ml-form-recaptcha {
+      overflow-x: auto;
+    }
+    .footer-newsletter__link {
+      margin: 0.75rem 0 0;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+  </style>
   <script src="site.js" defer></script>
   <script>
     (function (window, document) {
@@ -152,12 +196,6 @@
         </div>
       </div>
     </section>
-    <section class="wrap section" id="newsletter" aria-label="Mitch Harsch Tattoo newsletter">
-      <div class="ml-embedded" data-form="2Qi4fZ"></div>
-      <p class="muted" style="text-align: center;">
-        <a href="https://preview.mailerlite.io/forms/2841411/205762869503985123/share">Open the newsletter signup form</a>
-      </p>
-    </section>
     <section class="wrap section split booking" id="booking">
       <div>
         <p class="kicker">Custom tattoos</p>
@@ -179,6 +217,12 @@
     </section>
   </main>
   <footer>
+    <section class="wrap footer-newsletter" id="newsletter" aria-label="Mitch Harsch Tattoo newsletter">
+      <div class="ml-embedded" data-form="2Qi4fZ"></div>
+      <p class="muted footer-newsletter__link">
+        <a href="https://preview.mailerlite.io/forms/2841411/205762869503985123/share">Open signup in a separate page</a>
+      </p>
+    </section>
     <div class="wrap footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span> MITCH HARSCH
         <small>TATTOO</small></a><a href="https://www.instagram.com/mitchharsch/" target="_blank"
         rel="noopener noreferrer">Instagram ↗</a><a href="#top">Back to top ↑</a></div>
